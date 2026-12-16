@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readExportImage} from '../lib/visual-export.mjs';
+import {exportPages} from '../public/visuals/pdf-export.mjs';
+import {visualKey,visualRequest} from '../lib/itinerary-images.mjs';
+import {readFileSync} from 'node:fs';
+const settings={model:'gpt-image-2.6-flare',quality:'low',limit:30};
+const v={kind:'day',destination:'Japan and South Korea',title:'Day 1 · Japan & Korea',description:'Arrival in Tokyo.',month:4};
+const image=Buffer.from('RIFF0000WEBPfixture');
+const store=(ready=null,alias=null)=>({findReady:async()=>ready,findAlias:async()=>alias,read:async()=>image,claim:()=>assert.fail('Must not claim'),save:()=>assert.fail('Must not write'),reuse:()=>assert.fail('Must not mutate metrics')});
+test('export retrieves exact existing image without writes',async()=>assert.equal(await readExportImage(v,settings,store({key:'key',path:'path'})),image));
+test('export retrieves a stored alias without interpreting text',async()=>assert.equal(await readExportImage(v,settings,store(null,{key:'alias',path:'path'})),image));
+test('cache miss is null and never reserves a generation',async()=>assert.equal(await readExportImage(v,settings,store()),null));
+test('stored image validation rejects invalid bytes',async()=>{const s=store({key:'key',path:'path'});s.read=async()=>Buffer.from('invalid');await assert.rejects(()=>readExportImage(v,settings,s),/Invalid stored image/);});
+test('destination variants include earlier published image key',async()=>{const key=visualKey(visualRequest({...v,destination:'Japan & Korea'}),settings.model,settings.quality);let matched=false;const s=store();s.findReady=async keys=>{matched=keys.includes(key);return matched?{key,path:'path'}:null;};assert.equal(await readExportImage(v,settings,s),image);assert.ok(matched);});
+test('group export descriptors preserve approved description and cache keys',()=>{const data={title:'Japan & Korea',destination:'Japan and South Korea',mode:'group',days:[{day:1,description:'Arrival in Tokyo.'}],month:4};assert.deepEqual(exportPages(data),[{kind:'cover',destination:data.destination,title:data.title,month:4},v]);});
+test('private export retains exact activity sequence and descriptor',()=>{const data={title:'Bali',destination:'Bali',mode:'private',days:[{day:1,title:'Ubud',city:'Ubud',activities:['Visit temple','Rest']}],month:3};assert.deepEqual(exportPages(data),[{kind:'cover',destination:'Bali',title:'Bali',month:3},{kind:'day',destination:'Bali',title:'Ubud',city:'Ubud',description:'Visit temple; Rest',month:3}]);});
+test('export uses separate read-only image route rather than generation route',()=>{const src=readFileSync(new URL('../public/visuals/pdf-export.mjs',import.meta.url),'utf8');assert.match(src,/fetch\('\/api\/itinerary-image-cache'/);assert.doesNotMatch(src,/fetch\('\/api\/itinerary-image'/);assert.doesNotMatch(src,/innerHTML/);});

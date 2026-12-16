@@ -1,0 +1,90 @@
+.mio-visual{margin:0;min-width:0;border-radius:14px;overflow:hidden;background:#0b1527;color:#e9eef6;border:1px solid #34455f;position:relative;align-self:start}
+.mio-visual-status{display:grid;place-items:center;min-height:100px;aspect-ratio:3/2;text-align:center;padding:14px;font-size:14px;line-height:1.5;background:linear-gradient(145deg,#1b304a,#0d1628);color:#cbd6e5;overflow-wrap:anywhere}
+.mio-visual-status:has(img){padding:0;display:block}
+.mio-visual img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.mio-visual figcaption{padding:7px 10px;color:#c4cddd;font-size:11px;line-height:1.4}
+.mio-visual-retry{margin:0 10px 10px;font-size:13px;padding:7px 12px;max-width:calc(100% - 20px)}
+.mio-visual-retry[hidden]{display:none!important}
+.mio-visual-cover{margin:16px 0;max-width:100%}.mio-visual-cover .mio-visual-status,.mio-visual-cover img{aspect-ratio:3/1;min-height:180px;max-height:420px}
+.mio-visual-days{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px;margin:16px 0;padding:0;list-style:none}
+.mio-visual-days .mio-photo-day{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:22px;align-items:start;padding:16px!important;border:1px solid #34455f!important;border-radius:16px;background:#101c30;min-width:0;break-inside:avoid}
+.mio-day-copy{min-width:0;overflow-wrap:anywhere;font-size:17px;line-height:1.65}.mio-day-copy h3{font-size:clamp(20px,2vw,26px)}
+@media(max-width:700px){.mio-visual-days .mio-photo-day{grid-template-columns:1fr;gap:12px;padding:12px!important}.mio-visual-cover .mio-visual-status,.mio-visual-cover img{aspect-ratio:16/9}.mio-day-copy{font-size:16px}}
+@media print{.mio-visual-retry{display:none!important}.mio-visual{break-inside:avoid}.mio-visual-days .mio-photo-day{display:block!important;color:#000;background:#fff}.mio-visual{max-width:360px;margin-bottom:10px}.mio-visual figcaption{color:#333}}
+/* Phase 8.7.4 — shared cinematic brochure (presentation only). */
+.mio-brochure{display:grid;grid-template-columns:minmax(280px,36%) minmax(0,1fr);gap:clamp(16px,2.2vw,34px);align-items:start;margin:26px 0 34px;color:#f4f6fc;text-align:left;min-width:0;isolation:isolate}
+.mio-brochure-hero{position:sticky;top:90px;min-height:540px;height:min(72vh,780px);border:1px solid #40506a;border-radius:22px;overflow:hidden;background:#101d31;display:flex;align-items:flex-end;isolation:isolate}
+.mio-brochure-hero>.mio-visual{position:absolute;inset:0;border:0;border-radius:0;margin:0;max-width:none;z-index:-2;align-self:stretch}
+.mio-brochure-hero .mio-visual-status,.mio-brochure-hero .mio-visual img{height:100%;width:100%;aspect-ratio:auto;min-height:0;max-height:none;object-fit:cover}
+.mio-brochure-hero .mio-visual-status:not(:has(img)){padding:24px 24px 50%;align-content:start;place-items:center;}
+.mio-brochure-hero .mio-visual figcaption{display:none}
+.mio-brochure-hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,11,24,.06) 0%,rgba(4,11,24,.14) 22%,rgba(4,11,24,.82) 63%,#081221 100%)}
+.mio-hero-copy{padding:clamp(22px,3vw,38px);width:100%;min-width:0;overflow-wrap:anywhere}
+.mio-brochure .mio-kicker{font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.18em;color:#eac785;margin:0 0 10px;text-transform:uppercase}
+.mio-brochure-hero .mio-hero-copy h2{font:500 clamp(30px,3.2vw,56px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0 0 16px;color:#fff;overflow-wrap:anywhere}
+.mio-hero-copy>p:not(.mio-kicker){font-size:16px;line-height:1.5;margin:8px 0;color:#e5eaf3}
+.mio-meta{list-style:none;padding:0;margin:18px 0;display:flex;flex-wrap:wrap;gap:8px}
+.mio-meta li{font:500 13px/1.4 system-ui,sans-serif;background:#0e1b2ee0;border:1px solid #8d7652;border-radius:7px;padding:8px 10px;color:#f9e7c4}
+.mio-brochure-link{display:inline-block;background:#e2bd76;color:#101a2a!important;text-decoration:none;font:700 15px/1.4 system-ui,sans-serif;padding:12px 16px;border-radius:9px;margin:4px 0 8px}
+.mio-hero-copy .mio-hero-note{font-size:12px!important;color:#c5d0e0!important}
+.mio-brochure-content{min-width:0;scroll-margin-top:90px}
+.mio-brochure-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mio-brochure .mio-brochure-heading h2{font:700 clamp(24px,2.5vw,36px)/1.15 system-ui,sans-serif;letter-spacing:-.035em;margin:0;color:#fff}
+.mio-visual-label{color:#eac785;border:1px solid #8d7652;border-radius:100px;padding:7px 12px;font:600 12px/1.4 system-ui,sans-serif}
+.mio-brochure-note{font-size:14px!important;line-height:1.6;color:#bfcbdc!important;margin:12px 0!important}
+.mio-day-nav{display:flex;flex-wrap:wrap;gap:7px;padding:10px 0 14px;border-bottom:1px solid #34455f}
+.mio-day-nav a{color:#f3d79d;text-decoration:none;border:1px solid #3e516b;border-radius:8px;padding:9px 11px;min-height:40px;display:inline-flex;align-items:center;font:600 13px/1 system-ui,sans-serif;background:#12233a}
+.mio-brochure a:focus-visible,.mio-brochure summary:focus-visible,.mio-image-expand:focus-visible,.mio-gallery button:focus-visible{outline:2px solid #f1cc87;outline-offset:3px}
+.mio-brochure .mio-visual-days{gap:14px;margin:18px 0}
+.mio-brochure .mio-visual-days .mio-photo-day{grid-template-columns:minmax(0,39%) minmax(0,1fr);gap:18px;padding:12px!important;background:linear-gradient(145deg,#15263e,#101b2d);border:1px solid #34455f!important;margin:0;border-radius:16px;scroll-margin-top:90px;align-items:start}
+.mio-brochure .mio-visual-day{border-radius:11px}
+.mio-brochure .mio-visual-day img,.mio-brochure .mio-visual-day .mio-visual-status{aspect-ratio:4/3;min-height:120px}
+.mio-brochure .mio-day-copy{font-size:16px;line-height:1.6;padding:3px 2px;min-width:0;text-align:left}
+.mio-brochure .mio-day-number{font:700 11px/1.5 system-ui,sans-serif;color:#eac785;letter-spacing:.11em;margin:0 0 9px}
+.mio-brochure .mio-day-copy details{min-width:0}
+.mio-brochure .mio-day-copy summary{position:relative;display:block;cursor:pointer;list-style:none;padding-right:28px;min-height:36px}
+.mio-brochure .mio-day-copy summary::-webkit-details-marker{display:none}
+.mio-brochure .mio-day-copy summary h3{font:700 clamp(18px,1.65vw,24px)/1.25 system-ui,sans-serif;color:#f7f9ff;margin:0 0 7px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.mio-expand{position:absolute;right:0;top:1px;display:grid;place-items:center;width:23px;height:23px;border:1px solid #766342;border-radius:50%;color:#eac785;font:16px/1 system-ui,sans-serif}
+.mio-expand:before{content:'+'}.mio-day-copy details[open] .mio-expand:before{content:'−'}
+.mio-city{font-size:13px;color:#c4d1e3;display:inline-block;margin:2px 0 5px}
+.mio-brochure .mio-source-text{white-space:pre-wrap;margin:8px 0 0;font:inherit}
+.mio-brochure .mio-day-copy ul{padding:0 0 0 19px;margin:9px 0;color:#e5ecf5;font:inherit}
+.mio-brochure .mio-day-copy li{padding:0;margin:0 0 4px}.mio-brochure .mio-day-copy li::marker{color:#d8b16f}
+.mio-activity-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.mio-activity-tags span{border:1px solid #625942;border-radius:6px;padding:4px 7px;font:500 11px/1.3 system-ui,sans-serif;color:#efdab3;background:#1b2534}
+.mio-visual-status{position:relative}.mio-image-expand{position:absolute;right:8px;top:8px;z-index:1;border:1px solid #d3b57b;background:#0a1425e8;color:#fff;padding:7px 10px;border-radius:7px;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer;width:auto!important;min-height:32px;box-shadow:0 2px 9px #0005}
+.mio-brochure-hero .mio-image-expand,.mio-brochure-hero .mio-visual-retry{z-index:2;position:absolute;top:12px;right:12px;margin:0}
+.mio-brochure-hero > .mio-visual {
+    z-index: 0;
+}
+
+.mio-brochure-hero:after {
+    z-index: 1;
+}
+
+.mio-hero-copy {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.mio-hero-copy a,
+.mio-hero-copy button {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.mio-brochure-hero .mio-visual-status:has(img) {
+    overflow: visible;
+}
+
+.mio-brochure-hero .mio-image-expand {
+    z-index: 3;
+}
+.mio-gallery{border:1px solid #52627a;background:#0d182a;color:#f5f6fa;border-radius:16px;max-width:min(1100px,94vw);width:fit-content;padding:16px;margin:auto;max-height:94dvh;overflow:auto;z-index:99999}.mio-gallery::backdrop{background:#020610e8}.mio-gallery img{display:block;max-width:100%;max-height:72dvh;object-fit:contain;border-radius:10px;margin:auto}.mio-gallery p{font:14px/1.5 system-ui,sans-serif;margin:12px 0;overflow-wrap:anywhere}.mio-gallery-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.mio-gallery button{font:600 14px/1.4 system-ui,sans-serif;padding:10px 15px;border:1px solid #8d7652;border-radius:8px;color:#f5e5c5;background:#17273c;cursor:pointer}.mio-gallery button:disabled{opacity:.45;cursor:default}
+.mio-trip-summary{margin:20px 0}.mio-trip-summary>summary{cursor:pointer;color:#eac785}
+@media(min-width:1200px){.cinema-app.trip-workspace-open>header,.cinema-app.trip-workspace-open .workspace.panel-open{max-width:1680px}.trip-workspace .group-catalogue{max-width:none}.workspace .workspace-inner.final-plan{max-width:1600px}}
+@media(max-width:1050px){.mio-brochure{grid-template-columns:minmax(220px,34%) minmax(0,1fr);gap:15px}.mio-brochure .mio-visual-days .mio-photo-day{grid-template-columns:1fr;gap:12px}.mio-brochure .mio-visual-day img,.mio-brochure .mio-visual-day .mio-visual-status{aspect-ratio:16/9}.mio-hero-copy{padding:20px}}
+@media(max-width:760px){.mio-brochure{grid-template-columns:1fr;margin:18px 0}.mio-brochure-hero{position:relative;top:auto;height:auto;min-height:420px}.mio-brochure .mio-day-copy{font-size:16px}.mio-brochure .mio-brochure-heading h2{font-size:28px}.mio-brochure .mio-visual-days .mio-photo-day{padding:12px!important}.mio-hero-copy{padding:24px}.mio-day-nav a{min-width:42px;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.mio-brochure-link,.mio-day-nav a,.mio-image-expand{transition:background .18s ease,border-color .18s ease}.mio-day-nav a:hover,.mio-image-expand:hover{background:#263c55}}
+@media print{.mio-brochure{display:block!important;color:#111}.mio-brochure-hero{position:relative;top:auto;height:360px;min-height:0;break-inside:avoid;margin-bottom:20px}.mio-brochure-content{color:#111}.mio-brochure .mio-visual-days .mio-photo-day{display:block!important;background:#fff;color:#111;border:1px solid #bbb!important}.mio-brochure .mio-day-copy,.mio-brochure .mio-day-copy h3,.mio-brochure .mio-day-copy ul,.mio-brochure .mio-brochure-heading h2{color:#111}.mio-brochure .mio-day-number,.mio-brochure-note{color:#333!important}.mio-image-expand,.mio-day-nav,.mio-expand,.mio-brochure-link,.mio-gallery{display:none!important}}

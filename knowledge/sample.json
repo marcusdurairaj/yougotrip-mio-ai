@@ -1,0 +1,5 @@
+[
+ {"source_key":"demo-qualification","title":"Demo: trip enquiry workflow","content":"For a trip enquiry, ask for destination, approximate travel month, number of adults and children, departure city, budget range, and whether the traveller prefers a private FIT trip or a group departure. Ask only for missing information. Do not request passports, payment details or sensitive documents in chat.","approved":true},
+ {"source_key":"demo-availability","title":"Demo: quote and availability limitations","content":"This development assistant has no live booking or availability connection. Package prices, confirmed seats, hotel availability, airfare, visa rules, and cancellation terms must be verified by a travel consultant before making commitments. Do not invent these details.","approved":true},
+ {"source_key":"demo-escalation","title":"Demo: escalation workflow","content":"For a payment dispute, cancellation, emergency, complaint, booking confirmation, or unavailable company-specific information, offer human consultant assistance. The development assistant does not actually send the request to a consultant or CRM yet.","approved":true}
+]

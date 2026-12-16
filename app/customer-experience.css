@@ -1,0 +1,66 @@
+/* Phase 8.14b — flight animation and customer experience; no access or CRM logic. */
+.mio-journey-progress { margin:12px 0; padding:14px 16px; border:1px solid #45536a; border-radius:14px; background:#14243a; color:#eef3fb; }
+.mio-progress-copy { display:flex; align-items:flex-start; gap:12px; }
+.mio-progress-copy strong { font-size:15px; line-height:1.4; }
+.mio-progress-copy p { color:#c6d2e3; font-size:13px; margin:3px 0 0; line-height:1.5; }
+.mio-progress-mark { flex:none; color:#e2bd76; background:#e2bd7619; border:1px solid #e2bd7655; border-radius:10px; width:36px; height:36px; display:grid; place-items:center; }
+.mio-access-steps { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+.mio-access-steps span { border:1px solid #42536b; border-radius:999px; padding:7px 12px; color:#b9c7db; font-size:12px; line-height:1.5; }
+.mio-access-steps [aria-current=step] { color:#f6dbab; border-color:#d8b36d; background:#d8b36d14; }
+.mio-brochure .mio-access-badge { display:inline-block; color:#f3d79d; background:#0d1b2de8; border:1px solid #e2bd7670; padding:8px 12px; border-radius:8px; font-size:13px; line-height:1.5; }
+.mio-brochure .mio-unlock-link { display:block; width:fit-content; margin:6px 0 10px; background:#f0cc86; }
+.mio-unlock-section { scroll-margin-top:110px; }
+.mio-access-form { min-width:0; margin-top:12px; }
+.mio-access-form select { font:inherit; min-height:44px; padding:10px; background:#0b1425; color:#e7edf7; border:1px solid #42536b; border-radius:9px; color-scheme:dark; }
+.mio-access-form input:not([type=checkbox]), .mio-access-form button { min-height:44px; }
+.mio-access-form input[type=checkbox] { accent-color:#e2bd76; flex:none; }
+.mio-access-form label { font-size:13px; line-height:1.5; }
+.mio-access-form [data-status] { overflow-wrap:anywhere; }
+.mio-access-form [data-verify]:not([hidden]) { display:grid; gap:10px; }
+.mio-access-form [data-verify][hidden], .mio-access-form [data-other-wrap][hidden] { display:none!important; }
+.mio-access-form [data-otp] { letter-spacing:.25em; font-variant-numeric:tabular-nums; }
+.mio-access-form :is(button,input,select):focus-visible, .trip-workspace .tabs button:focus-visible { outline:2px solid #f0cc86; outline-offset:3px; }
+@media (max-width:600px) {
+ .cinema-app.trip-workspace-open .cinema-drawer.trip-workspace { padding:12px; border-radius:14px; }
+ .cinema-app .trip-workspace .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; margin:12px 0 16px; }
+ .cinema-app .trip-workspace .tabs button { min-height:44px; font-size:14px; white-space:normal; overflow-wrap:anywhere; }
+ .mio-unlock-section,.mio-brochure-content,.mio-brochure .mio-visual-days .mio-photo-day { scroll-margin-top:130px; }
+ .mio-access-form [data-form] > div { grid-template-columns:1fr!important; }
+ .mio-access-form input:not([type=checkbox]), .mio-access-form select { font-size:16px; }
+ .mio-access-form button { font-size:15px; }
+ .mio-brochure-hero { min-height:390px; }
+ .mio-brochure-link { min-height:44px; }
+ .mio-day-nav a { min-height:44px; min-width:44px; }
+ .mio-journey-progress { padding:10px; }
+}
+
+@media print {
+ .mio-journey-progress,.mio-access-steps,.mio-unlock-link,.mio-access-badge {display:none!important}
+}
+
+/* Decorative, indeterminate flight scene. No time estimate or simulated completion. */
+.mio-flight-scene { position:relative; overflow:hidden; isolation:isolate; border-radius:11px; margin:0 0 14px; background:radial-gradient(ellipse at 78% 34%,#35445e 0%,transparent 47%),linear-gradient(165deg,#0a1426,#142c43); border:1px solid #384e68; }
+.mio-flight-art { display:block; width:100%; height:clamp(135px,23vw,205px); }
+.mio-flight-label { position:absolute; z-index:1; top:12px; left:14px; color:#ead1a0; display:flex; align-items:center; gap:7px; font-size:10px; font-weight:700; letter-spacing:.17em; }
+.mio-flight-beacon { display:inline-block; width:6px; height:6px; border-radius:50%; background:#e2bd76; animation:mio-flight-pulse 1.8s ease-in-out infinite; }
+.mio-flight-caption { position:absolute; right:12px; bottom:8px; color:#b8c6d9; font-size:11px; letter-spacing:.03em; }
+.mio-flight-cloud { animation:mio-flight-cloud 8s ease-in-out infinite alternate; }
+.mio-flight-plane-static { display:none; }
+.mio-progress-copy { align-items:center; }
+.mio-progress-copy > div { min-width:0; flex:1; }
+.mio-flight-dots { display:flex; flex:none; gap:4px; align-items:center; margin-left:auto; }
+.mio-flight-dots i { width:5px; height:5px; border-radius:50%; background:#e2bd76; animation:mio-flight-pulse 1.25s ease-in-out infinite; }
+.mio-flight-dots i:nth-child(2) { animation-delay:.16s; }
+.mio-flight-dots i:nth-child(3) { animation-delay:.32s; }
+@keyframes mio-flight-pulse { 0%,100% {opacity:.35} 50% {opacity:1} }
+@keyframes mio-flight-cloud { from { transform:translateX(-9px) } to {transform:translateX(9px)} }
+@media (max-width:600px) {
+ .mio-flight-art { height:135px; }
+ .mio-flight-label { top:8px; left:9px; font-size:9px; }
+ .mio-flight-caption { right:8px; bottom:5px; font-size:10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .mio-flight-beacon,.mio-flight-cloud,.mio-flight-dots i { animation:none; }
+ .mio-flight-plane { display:none; }
+ .mio-flight-plane-static { display:inline; }
+}

@@ -1,0 +1,1 @@
+This optional correction updates .env.example only, with the audited Bitrix24 and WhatChimp/Meta OTP variables. It is not a live configuration file. Back up and replace only .env.example. Do not overwrite or copy over .env.local; live feature flags and credentials remain unchanged. Live integrations must still be tested separately.

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dayDate,dayTitle,activityTags} from '../public/visuals/brochure.mjs';
+import {readFileSync} from 'node:fs';
+test('day dates use selected departure across months',()=>assert.equal(dayDate('2027-04-26',11),'6 May 2027'));
+test('date helper rejects invalid or missing dates',()=>{for(const x of ['','2027-02-30','April 2027'])assert.equal(dayDate(x,1),'');assert.equal(dayDate('2027-04-05',0),'');});
+test('published title is extracted without adding attractions',()=>assert.equal(dayTitle('Tokyo City Tour: visit Asakusa and Skytree.',2),'Tokyo City Tour'));
+test('very long published text uses neutral heading',()=>assert.equal(dayTitle('Long text '.repeat(20),3),'Day 3 itinerary'));
+test('activity tags are bounded mentions rather than invented services',()=>{assert.deepEqual(activityTags('Airport transfer, hotel, Indian dinner'),['Flights','Transfers','Meals','Stay']);assert.deepEqual(activityTags('Relax at leisure'),[]);});
+test('React published itinerary uses untouched description and original visual key inputs',()=>{const s=readFileSync(new URL('../app/components/VisualBrochure.tsx',import.meta.url),'utf8');assert.match(s,/title:`Day \$\{d.day\} · \$\{title\}`,description:d.description,month/);assert.match(s,/className="mio-source-text">\{d.description\}/);assert.match(s,/title:d.title\|\|'',city:d.city,description:text,month/);});
+test('static itinerary retains the original image descriptor and all activity text',()=>{const s=readFileSync(new URL('../public/cinematic/js/app.js',import.meta.url),'utf8');assert.match(s,/description:d.activities.join\('; '\),month:monthOf\(profile.start\)/);assert.match(s,/d.activities.map\(t=>`<li>\$\{esc\(t\)\}<\/li>`\)/);});

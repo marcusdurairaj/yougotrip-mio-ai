@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mio AI — Your Travel Architect · YouGoTrip</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=72">
+<link rel="stylesheet" href="/visuals/visual.css?v=810">
+<link rel="stylesheet" href="/private-builder/wishlist.css?v=8101">
+<link rel="stylesheet" href="/departure/departure.css?v=81001">
+</head>
+<body>
+<canvas id="world" aria-label="Animated travel world"></canvas>
+<div id="shade"></div>
+<header id="top">
+  <div class="logo"><b>Mio <i>AI</i></b><span>Your Travel Architect · by YouGoTrip</span></div>
+  <nav>
+    <button id="brief" title="Review trip">Trip brief</button>
+    <button id="back" title="Back">Back</button>
+    <button id="restart" title="Start again">Restart</button>
+    <button id="graphics" title="Enable or disable cinematic graphics">Enable 3D</button>
+    <button id="quality" title="Change rendering quality">Graphics: Auto</button>
+    <button id="paceSpeed" title="Change animation speed">Motion: Fast</button>
+    <button id="skip" title="Skip animation (S)">Skip</button>
+    <button id="sound" title="Sound (M)" aria-pressed="false">Sound</button>
+    <button id="full" title="Fullscreen (F)">Fullscreen</button>
+  </nav>
+</header>
+<main id="ui" aria-live="polite"></main>
+<aside id="cards"></aside>
+<footer id="foot"><div id="stepName"></div><ol id="progress"></ol></footer>
+<div id="graphicsStatus" role="status"></div>
+<div id="loader"><div class="brand">Mio <i>AI</i></div><div class="spin"></div><p id="loadText">Opening your planner…</p><button class="ghost" id="skipGraphics" hidden>Continue without 3D</button><a href="/">Open standard planner</a></div>
+<noscript>Please turn on JavaScript.</noscript>
+<script src="js/startup.js?v=72"></script>
+<script src="js/performance.js"></script>
+<script src="js/engine.js?v=72"></script>
+<script src="js/scenes/room.js"></script>
+<script src="js/scenes/dining.js"></script>
+<script src="js/scenes/entrance.js"></script>
+<script src="js/scenes/land.js"></script>
+<script src="js/scenes/road.js"></script>
+<script src="js/scenes/terminal.js"></script>
+<script src="js/scenes/flight.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script type="module" src="js/app.js?v=81015"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Phase 8.12.1 - WhatChimp API compatibility
+Back up lib/whatsapp-unlock.mjs and stop Next.js. Extract this ZIP in project root.
+Set MIO_WHATSAPP_UNLOCK_ENABLED=true, MIO_WHATSAPP_PROVIDER=whatchimp, MIO_WHATSAPP_TEMPLATE=mio_itinerary_otp, MIO_WHATSAPP_LANGUAGE=en_US. MIO_WHATCHIMP_API_KEY must be the existing full wc_live_ key; MIO_WHATCHIMP_PHONE_ID must be the ch_ channel ID. MIO_OTP_SECRET must be a random 64-character hexadecimal value. Do not share secrets. Meta credentials are not used by the WhatChimp branch.
+Run node --test tests/whatchimp-v1-compatibility.test.mjs, then npm test, then npm run dev.
+Existing legacy WhatChimp tests, if any, may need updating for the new API contract. No changes to SQL, CRM, or verification logic. Test with your own number and explicit consent. Check terminal [Mio OTP] lines and WhatChimp API logs. Do not share keys, recipient numbers or live OTP values.
+Request shape is grounded in the dashboard-generated curl example. New API response shape has not been verified live; the sender fails closed if no recognised message acceptance ID is present. If that happens, inspect the redacted successful response in WhatChimp logs (structure and status only).

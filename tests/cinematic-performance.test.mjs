@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read=f=>readFileSync(new URL('../public/cinematic/'+f,import.meta.url),'utf8');
+const context={window:{}};vm.runInNewContext(read('js/performance.js'),context);const P=context.window.MioPerformance;
+test('auto limits both output and scene pixel budgets on full-HD and high-DPI screens',()=>{for(const [w,h,dpr] of [[1920,1080,1],[3840,2160,2],[390,844,3]]){const v=P.dimensions(w,h,dpr,.68);assert.ok(v.W*v.H<=1100000);assert.ok(v.w*v.h<=550000);assert.ok(Math.abs(v.W/v.H-w/h)<.02);}});
+test('fast graphics reduces pixel counts compared with auto and high',()=>{const sizes=['Fast','Auto','High'].map(m=>P.dimensions(1920,1080,1,P.modes[m].initialScale,m));for(let i=1;i<sizes.length;i++){assert.ok(sizes[i].W*sizes[i].H>sizes[i-1].W*sizes[i-1].H);assert.ok(sizes[i].w*sizes[i].h>sizes[i-1].w*sizes[i-1].h);}});
+test('low FPS reduces rendering scale and maintains a minimum',()=>{assert.equal(P.adapt(.68,8),.68*.7);assert.equal(P.adapt(.23,5),.23);assert.equal(P.adapt(.68,35),.68);assert.ok(P.adapt(.68,55)>.68);});
+test('wall-clock elapsed time does not discard time on slow frames',()=>{const t=P.elapsed(1500,1000,false,2);assert.equal(t.real,.5);assert.equal(t.visual,1);assert.equal(P.elapsed(6000,1000,false,1).visual,5);});
+test('hidden tab pauses animation and clock',()=>{assert.equal(P.elapsed(20000,0,true,2).visual,0);});
+test('default pacing halves scripted duration without changing scene assets',()=>{const original=23.6;assert.equal(original/P.elapsed(1000,0).visual,11.8);assert.equal(P.elapsed(1000,0,false,1).visual,1);});
+test('performance script is loaded before renderer and controls are present',()=>{const html=read('index.html');assert.ok(html.indexOf('js/performance.js')<html.indexOf('js/engine.js'));assert.ok(html.includes('id="quality"'));assert.ok(html.includes('id="paceSpeed"'));});

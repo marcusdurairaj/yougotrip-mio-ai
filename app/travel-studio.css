@@ -1,0 +1,118 @@
+/* Phase 8.14c: AI Travel Studio. Scoped to the planner; the existing access and PDF flows are unchanged. */
+.studio-app.cinema-app,.studio-app.cinema-app.trip-workspace-open{--studio-bg:#09131f;--studio-card:#122234;--studio-border:#304459;--studio-gold:#efc57b;--studio-muted:#a9bbcd;display:flex;flex-direction:column;isolation:isolate;width:100%;max-width:none;height:auto;min-height:100dvh;overflow:visible;padding:20px 24px 32px;background:radial-gradient(ellipse at 43% 0%,#1c3b50 0%,#0a1725 38%,#08121d 74%);color:#eef4fa}
+.studio-app.cinema-app>header,.studio-app.cinema-app.trip-workspace-open>header{width:100%;max-width:1800px;margin:0 auto 20px;align-items:center;padding:0 0 16px;border-bottom:1px solid #34475a80}
+.studio-app.cinema-app .brandmark{background:linear-gradient(145deg,#f8d99a,#be8836);border-radius:10px;box-shadow:0 4px 18px #d8a65025}
+.studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(290px,350px);grid-template-areas:"nav center assistant";width:100%;max-width:1800px;gap:16px;align-items:start;justify-content:normal;pointer-events:auto;margin:0 auto;padding:0;min-height:0;flex:1 1 auto}
+.studio-app .studio-nav{grid-area:nav;position:sticky;top:16px;display:flex;flex-direction:column;gap:5px;border:1px solid var(--studio-border);background:linear-gradient(165deg,#122235,#0b1724 76%);border-radius:18px;padding:15px 10px;min-width:0;min-height:calc(100dvh - 120px)}
+.studio-app .studio-nav-caption{color:var(--studio-muted);font-size:9px;font-weight:700;letter-spacing:.15em;padding:7px 10px}
+.studio-app .studio-nav-divider{margin-top:15px;border-top:1px solid #ffffff15;padding-top:15px}
+.studio-app .studio-nav button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;color:#d5e1ed;font-size:13px;font-weight:600;text-align:left;min-height:44px;padding:10px;border:1px solid transparent;border-radius:9px}
+.studio-app .studio-nav button span{color:var(--studio-gold);font-size:18px;width:22px;flex:none;text-align:center}
+.studio-app .studio-nav .studio-current{background:linear-gradient(95deg,#b88d3f40,#15263a);border-color:#caa96a80;color:#ffe1a3}
+.studio-app .studio-nav-end{margin-top:auto;padding:16px 10px 5px;border-top:1px solid #ffffff18;color:var(--studio-muted);background:radial-gradient(ellipse at bottom,#34506355,transparent)}
+.studio-app .studio-nav-end span{color:var(--studio-gold);font-size:10px;letter-spacing:.15em}
+.studio-app .studio-nav-end strong{font:20px Georgia,serif;display:block;color:#f0dfbf;margin-top:8px}
+.studio-app .studio-nav-end p{font-size:12px}
+.studio-app .studio-center{grid-area:center;display:flex;flex-direction:column;min-width:0;gap:14px}
+.studio-app .studio-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;padding:24px;border:1px solid #55718580;border-radius:20px;background:#183346}
+.studio-app .studio-hero-art{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;animation:studio-drift 24s ease-in-out infinite alternate}
+.studio-app .studio-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071522eb 0%,#09172580 50%,#0a17252a 100%),linear-gradient(0deg,#081522ec,transparent 65%)}
+.studio-app .studio-hero-copy{max-width:95%;padding-bottom:22px}
+.studio-app .studio-kicker{color:var(--studio-gold);font-size:10px;font-weight:700;letter-spacing:.15em}
+.studio-app .studio-hero h2{font:clamp(36px,4.2vw,66px)/.99 Georgia,serif;letter-spacing:-.035em;margin:12px 0;color:#fff;overflow-wrap:anywhere}
+.studio-app .studio-hero h2 em{color:#f7ce88;font-style:italic}
+.studio-app .studio-hero p{max-width:420px;font-size:15px;color:#e4edf5;text-shadow:0 2px 10px #000;margin:10px 0}
+.studio-app .studio-art-credit{position:absolute;top:10px;right:12px;font-size:10px;color:#e2e8f0;background:#08152299;border-radius:5px;padding:4px 6px}
+.studio-app .studio-progress{border:1px solid #ffffff27;background:#091826d9;border-radius:12px;padding:12px 15px}
+.studio-app .studio-progress>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.studio-app .studio-progress span{font-size:10px;letter-spacing:.10em;color:#c8d5e2}
+.studio-app .studio-progress strong{color:#f5cd83;font-size:13px}
+.studio-app .studio-progress-track{margin-top:10px;height:5px;background:#3c5369;border-radius:8px;overflow:hidden}
+.studio-app .studio-progress-track>span{height:100%;display:block;background:linear-gradient(90deg,#bf934c,#ffe0a4);border-radius:8px;transition:width .35s}
+.studio-app .studio-overview{display:grid;gap:14px;min-width:0}
+.studio-app .studio-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.studio-app .studio-metrics>div,.studio-app .studio-card{min-width:0;border:1px solid var(--studio-border);border-radius:15px;padding:16px;background:linear-gradient(150deg,#172c40,#101e2e)}
+.studio-app .studio-metrics span,.studio-app .studio-route-stops span,.studio-app .studio-day-list span{display:block;color:#aebfd0;font-size:10px;letter-spacing:.08em;margin-bottom:6px}
+.studio-app .studio-metrics strong{font-size:16px;color:#f6e6c7;overflow-wrap:anywhere}
+.studio-app .studio-overview-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.studio-app .studio-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.studio-app .studio-card h3{font-size:19px;letter-spacing:-.025em;margin:4px 0;color:#f1f5f9}
+.studio-app .studio-card p{font-size:13px;color:#d6e1eb}
+.studio-app .studio-card button{font-size:12px;min-height:40px}
+.studio-app .studio-card .secondary{border-color:#50667c;background:#14263a}
+.studio-app .studio-experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.studio-app .studio-experience{display:flex;flex-direction:column;justify-content:end;min-height:126px;border:1px solid #ffffff2b;border-radius:10px;background-size:cover;background-position:center;padding:10px;overflow-wrap:anywhere}
+.studio-app .studio-experience>span{color:#f6d391;font-size:21px;margin-bottom:auto}
+.studio-app .studio-experience>strong{font-size:13px;text-shadow:0 1px 4px #000}
+.studio-app .studio-experience>small{font-size:10px;color:#d5e0ed;letter-spacing:0}
+.studio-app .studio-budget-amount{font-size:clamp(22px,2.5vw,32px);font-weight:750;color:#ffda95;letter-spacing:-.045em;overflow-wrap:anywhere;margin:12px 0 3px}
+.studio-app .studio-budget-notice{font-size:12px;color:#f4d59e;background:#d4a74d13;border:1px solid #d4a74d44;border-radius:9px;padding:10px;margin:13px 0}
+.studio-app .studio-preferences,.studio-app .studio-route,.studio-app .studio-plan{grid-column:1/-1}
+.studio-app .studio-preference-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.studio-app .studio-preference-grid button{background:#0c1b2b;color:#e9f1fa;border:1px solid #43556c;text-align:left;padding:11px;overflow-wrap:anywhere}
+.studio-app .studio-preference-grid small,.studio-app .studio-preference-grid strong{display:block}
+.studio-app .studio-preference-grid small{color:#aebfd2;font-size:10px;margin-bottom:5px}
+.studio-app .studio-route-stops,.studio-app .studio-day-list{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.studio-app .studio-route-stops>div,.studio-app .studio-day-list>div{flex:1 1 115px;border:1px solid #ffffff24;padding:12px;border-radius:10px;background:#0b1929}
+.studio-app .studio-route-stops strong,.studio-app .studio-day-list strong{display:block;font-size:13px;color:#f5dfb8}
+.studio-app .studio-route-stops small{font-size:11px}
+.studio-app.cinema-app .workspace>.conversation,.studio-app.cinema-app:not(.trip-workspace-open) .workspace>.conversation,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open>.conversation{grid-area:assistant;position:sticky;top:16px;display:flex;visibility:visible;pointer-events:auto;width:100%;max-width:none;height:calc(100dvh - 110px);min-height:480px;max-height:none;margin:0;padding:15px;gap:9px;border-radius:18px;border:1px solid var(--studio-border);background:linear-gradient(155deg,#162a3e,#0b1726 74%);backdrop-filter:none;box-shadow:0 16px 45px #02080c30;overflow:hidden}
+.studio-app .studio-assistant-head{display:flex;gap:10px;align-items:center;padding:2px 0 12px;border-bottom:1px solid #ffffff20;flex:none}
+.studio-app .studio-assistant-head strong{display:block;font-size:18px}
+.studio-app .studio-assistant-head small{display:block;font-size:11px!important}
+.studio-app .studio-assistant-status{margin-left:auto;border:1px solid #a4d3b244;color:#d1e9dc;border-radius:20px;font-size:10px;padding:5px 8px;white-space:nowrap}
+.studio-app .studio-orb{width:44px;height:44px;border-radius:50%;flex:none;position:relative;overflow:hidden;border:1px solid #f1ca8c;box-shadow:0 0 15px #e1b46b50;background:radial-gradient(circle at 26% 24%,#c4e2f0,#244e79 28%,#111b33 55%,#d19c43 85%,#ffe0a0)}
+.studio-app .studio-orb:after{content:"";position:absolute;inset:12px -7px;border:2px solid #ffe0a1;border-radius:50%;transform:rotate(-35deg);box-shadow:0 0 9px #ffd596}
+.studio-app .studio-orb.is-thinking{animation:studio-orb 1.6s ease-in-out infinite alternate}
+.studio-app.cinema-app .conversation .access{display:flex;flex-wrap:wrap;gap:5px;align-items:start;padding-bottom:8px}
+.studio-app.cinema-app .conversation .access label{display:grid!important;gap:4px;width:100%;max-width:none;font-size:11px}
+.studio-app.cinema-app .conversation .access input{width:100%!important;font-size:14px;padding:8px}
+.studio-app.cinema-app .conversation .access small{font-size:10px;text-align:left}
+.studio-app.cinema-app .conversation .planning-paths{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0}
+.studio-app.cinema-app .conversation .planning-paths button{font-size:11px;min-height:42px;padding:8px;white-space:normal}
+.studio-app.cinema-app .conversation .chat,.studio-app.cinema-app:not(.trip-workspace-open) .conversation .chat{flex:1 1 0;min-height:0;max-height:none;padding:4px 2px;overflow:auto;scrollbar-width:thin;font-size:14px}
+.studio-app.cinema-app .conversation article,.studio-app.cinema-app .conversation article p,.studio-app.cinema-app .journey-transcript,.studio-app.cinema-app .journey-latest{font-size:14px;line-height:1.55}
+.studio-app.cinema-app .conversation article{padding:12px;margin:8px 0;background:#182b40;border:1px solid #455c7055;border-left:2px solid #b98e51;border-radius:12px}
+.studio-app.cinema-app .conversation article.user{background:#263d54;margin-left:12%;border-left:1px solid #455c7055}
+.studio-app.cinema-app .conversation .question h2,.studio-app.cinema-app .conversation article h2,.studio-app.cinema-app:not(.trip-workspace-open) .conversation article h2,.studio-app.cinema-app .conversation .intro h2{font-size:21px;line-height:1.2;letter-spacing:-.03em}
+.studio-app.cinema-app .conversation .intro p{font-size:13px}
+.studio-app.cinema-app .conversation small,.studio-app.cinema-app .conversation label{font-size:11px}
+.studio-app.cinema-app .conversation .intro .destinations,.studio-app.cinema-app:not(.trip-workspace-open) .conversation .intro .destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}
+.studio-app.cinema-app .conversation .destination{min-height:90px;padding:9px}
+.studio-app.cinema-app .conversation .destination strong{font-size:13px}
+.studio-app.cinema-app .conversation .destination small{font-size:10px}
+.studio-app.cinema-app .conversation .chips button,.studio-app.cinema-app .conversation .continue{font-size:13px;padding:9px 11px;min-height:40px}
+.studio-app.cinema-app .conversation form{display:flex;flex:none;gap:6px;align-items:stretch}
+.studio-app.cinema-app .conversation form textarea,.studio-app.cinema-app:not(.trip-workspace-open) .conversation>form textarea{min-height:64px;max-height:110px;font-size:15px;border-color:#516376;background:#091625}
+.studio-app.cinema-app .conversation form button{min-width:54px;width:auto;padding:8px;font-size:12px}
+.studio-app.cinema-app .conversation>.warning{max-height:90px;overflow:auto;font-size:12px;margin:0}
+.studio-app.cinema-app.trip-workspace-open .cinema-drawer.trip-workspace{width:100%;min-width:0;max-width:none;position:relative;inset:auto;padding:18px;margin:0;background:linear-gradient(145deg,#172a3e,#0d1c2b);border:1px solid var(--studio-border);border-radius:18px;box-shadow:none;overflow:visible}
+.studio-app.cinema-app .trip-workspace .asidehead h2{font:32px/1.1 Georgia,serif;margin:8px 0 14px}
+.studio-app.cinema-app .trip-workspace .tabs{top:0;background:#112335;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:5px;padding:7px;border-radius:10px;margin:14px 0}
+.studio-app.cinema-app .trip-workspace .tabs button{font-size:13px;min-height:44px;padding:8px 4px}
+.studio-app.cinema-app .trip-workspace .profile,.studio-app.cinema-app .trip-workspace .citygrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.studio-app .trip-workspace .profileedit{min-height:85px;padding:12px;background:#0e2032}
+.studio-app .trip-workspace .profileedit p{font-size:15px}
+.studio-app .trip-workspace .profileedit small{font-size:11px}
+.studio-app .trip-workspace .citycard{min-height:120px;padding:13px}
+.studio-app .trip-workspace .citycard strong{font-size:18px}
+.studio-app .trip-workspace .citycard span,.studio-app.cinema-app .trip-workspace .note{font-size:13px}
+.studio-app .trip-workspace .trip-footer{flex-wrap:wrap}
+.studio-app .trip-workspace .trip-footer .full{min-width:0}
+.studio-app .mio-brochure-hero{min-height:340px}
+.studio-app :is(button,a,input,textarea,select):focus-visible{outline:2px solid #ffda91;outline-offset:3px}
+@keyframes studio-drift{from{transform:scale(1)}to{transform:scale(1.065)}}
+@keyframes studio-orb{from{box-shadow:0 0 9px #e1b46b45}to{box-shadow:0 0 24px #e1b46ba0}}
+@media(max-width:1250px){.studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{grid-template-columns:155px minmax(0,1fr) minmax(270px,310px);gap:12px}.studio-app .studio-overview-grid{grid-template-columns:1fr}.studio-app .studio-preferences,.studio-app .studio-route,.studio-app .studio-plan{grid-column:auto}.studio-app .studio-preference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){.studio-app.cinema-app,.studio-app.cinema-app.trip-workspace-open{padding:14px}.studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{grid-template-columns:minmax(0,1fr) minmax(265px,310px);grid-template-areas:"nav nav" "center assistant"}.studio-app .studio-nav{position:relative;top:auto;flex-direction:row;flex-wrap:wrap;min-height:0;padding:7px;gap:4px}.studio-app .studio-nav button{width:auto;flex:1 1 auto;padding:8px;font-size:12px}.studio-app .studio-nav-caption,.studio-app .studio-nav-end{display:none}.studio-app .studio-hero{min-height:260px;padding:18px}}
+@media(max-width:720px){.studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "assistant" "center";gap:12px}.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{grid-template-areas:"nav" "center" "assistant"}.studio-app.cinema-app>header,.studio-app.cinema-app.trip-workspace-open>header{flex-wrap:wrap;gap:8px;margin-bottom:10px}.studio-app.cinema-app .workspace>.conversation,.studio-app.cinema-app:not(.trip-workspace-open) .workspace>.conversation,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open>.conversation{position:relative;top:auto;height:auto;min-height:0;max-height:none}.studio-app.cinema-app .conversation .chat,.studio-app.cinema-app:not(.trip-workspace-open) .conversation .chat{flex:0 1 auto;max-height:55dvh;min-height:160px}.studio-app .studio-hero{min-height:245px}.studio-app .studio-metrics>div,.studio-app .studio-card{padding:12px}.studio-app .studio-metrics strong{font-size:13px}.studio-app .studio-experience{min-height:105px}.studio-app.cinema-app.trip-workspace-open .cinema-drawer.trip-workspace{padding:12px}.studio-app.cinema-app .trip-workspace .profile,.studio-app.cinema-app .trip-workspace .citygrid{grid-template-columns:1fr}.studio-app.cinema-app .trip-workspace .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px){.studio-app .studio-metrics{grid-template-columns:1fr}.studio-app .studio-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.studio-app .studio-hero-art,.studio-app .studio-orb{animation:none!important}}
+
+.studio-app .studio-theme-note{display:block;margin-top:9px;font-size:10px;color:#b2c2d3}
+@media screen{
+.studio-app .mio-brochure{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.studio-app .mio-brochure-hero{position:relative;top:auto;height:auto;min-height:340px}
+.studio-app .mio-brochure .mio-visual-days .mio-photo-day{grid-template-columns:1fr;gap:12px}
+.studio-app .mio-brochure .mio-brochure-heading{flex-wrap:wrap}
+}

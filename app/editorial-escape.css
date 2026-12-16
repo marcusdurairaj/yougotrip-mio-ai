@@ -1,0 +1,194 @@
+
+/* Editorial Escape — ivory, forest green and champagne. Scoped to the customer planner.
+   Keep the existing protected itinerary and development authentication controls. */
+.studio-app.cinema-app,.studio-app.cinema-app.trip-workspace-open{
+ --studio-bg:#f3eee4;--studio-card:#fbf8f2;--studio-border:#ded5c5;--studio-gold:#946527;--studio-muted:#655e52;
+ background:radial-gradient(ellipse at 85% 5%,#e5ded0 0,transparent 45%),#f3eee4;color:#282921;
+ padding:16px 20px 32px;gap:0;
+}
+.studio-app.cinema-app>header,.studio-app.cinema-app.trip-workspace-open>header{margin-bottom:14px;border-color:#d4c9b9;padding:0 0 12px}
+.studio-app .brandmark{background:#23433f;color:#f5e5c4;box-shadow:none}
+.studio-app .brand h1{font: bold 28px Georgia,serif;color:#242b24}
+.studio-app .brand h1 em,.studio-app .brand small{color:#946527}
+.studio-app .brand h1 span{color:#716b61;font:12px system-ui,sans-serif}
+.studio-app .headeractions .secondary,.studio-app .badge{color:#334740;border-color:#bcb4a4;background:#fbf8f2}
+.studio-app .editorial-header-progress{text-align:center;color:#394a41;display:grid;gap:3px}
+.studio-app .editorial-header-progress span{font-size:9px;letter-spacing:.18em;color:#946527}
+.studio-app .editorial-header-progress strong{font-size:13px}
+.studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{
+ grid-template-columns:180px minmax(0,1fr) minmax(300px,35%);grid-template-areas:"nav hero hero" "nav overview overview" "nav drawer drawer";
+ grid-template-rows:auto auto auto;gap:12px;align-items:start;max-width:1800px
+}
+.studio-app .studio-center{display:contents}
+.studio-app .studio-nav{grid-area:nav;top:12px;min-height:calc(100dvh - 100px);background:linear-gradient(155deg,#fffdf8,#eee6d8);border:1px solid #dfd5c5;border-radius:14px;padding:18px 10px;color:#222e27}
+.studio-app .studio-editorial-brand{padding:10px 8px 22px;display:grid;gap:4px}
+.studio-app .studio-editorial-brand>span{font-size:16px;font-weight:850;letter-spacing:-.05em;color:#1d302b}
+.studio-app .studio-editorial-brand>span>span{color:#9f6c28}
+.studio-app .studio-editorial-brand>strong{font:38px/1.1 Georgia,serif;letter-spacing:-.05em;margin-top:14px;color:#26332a}
+.studio-app .studio-editorial-brand em{color:#906426}
+.studio-app .studio-editorial-brand i{font:italic 13px Georgia,serif}
+.studio-app .studio-nav-caption{color:#897c66}
+.studio-app .studio-nav-divider{border-color:#d9cdbb}
+.studio-app .studio-nav button{color:#26332c;font-size:13px}
+.studio-app .studio-nav button span{color:#8b6531}
+.studio-app .studio-nav .studio-current{background:#23443f;color:#fff2d8;border-color:#23443f}
+.studio-app .studio-nav .studio-current span{color:#f0c983}
+.studio-app .studio-nav-end{border-color:#dacdb9;background:linear-gradient(145deg,transparent,#dbc9ab55);padding-top:24px;color:#695e4c}
+.studio-app .studio-nav-end span{color:#936529}
+.studio-app .studio-nav-end strong{font:italic 25px/1.2 Georgia,serif;color:#3d372c}
+.studio-app .studio-hero{grid-area:hero;min-height:450px; padding:44px calc(42% + 30px) 25px 36px;border:0;border-radius:18px;background:#28443f;justify-content:space-between}
+.studio-app .studio-hero-art{background-position:center 42%;animation:none}
+.studio-app .studio-hero:before{background:linear-gradient(90deg,#162e2bdc 0%,#162e2b88 35%,#162e2b20 72%),linear-gradient(0deg,#172e29cc,transparent 55%)}
+.studio-app .studio-hero-copy{max-width:100%;padding-bottom:12px}
+.studio-app .studio-hero .studio-kicker{color:#f7e8cc;font-size:11px;letter-spacing:.23em}
+.studio-app .studio-hero h2{font:clamp(37px,4.7vw,80px)/.98 Georgia,serif;letter-spacing:-.05em;color:#fff7e8;text-shadow:0 3px 16px #1226206b;margin:17px 0 14px}
+.studio-app .studio-hero h2 em{font-style:italic;color:#fff0d4}
+.studio-app .studio-hero p{font:italic 18px/1.45 Georgia,serif;color:#fff9e9;max-width:450px}
+.studio-app .studio-hero-benefits{display:flex;flex-wrap:wrap;gap:10px 17px;margin-top:22px;color:#ffebc2;font-size:12px}
+.studio-app .studio-art-credit{left:16px;right:auto;top:12px;background:#1d352c9c}
+.studio-app .studio-progress{max-width:500px;background:#203b36c7;border-color:#f2e1bd55}
+.studio-app .studio-progress span{color:#f3e7d3}
+.studio-app .studio-progress-track{background:#71817a}
+.studio-app .studio-overview{grid-area:overview;gap:12px}
+.studio-app .studio-metrics{grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:0;border:1px solid #ded5c5;background:#fcf9f3;border-radius:14px;padding:12px 10px;align-items:center;box-shadow:0 6px 20px #6d59330b}
+.studio-app .studio-metrics>div{border:0;border-right:1px solid #e3d8c7;border-radius:0;background:none;padding:5px 12px}
+.studio-app .studio-metrics span,.studio-app .studio-metrics small{color:#766b5a;font-size:10px;letter-spacing:.02em;display:block}
+.studio-app .studio-metrics strong{display:block;color:#342b1e;font: bold 16px/1.25 Georgia,serif;overflow-wrap:anywhere;margin:4px 0}
+.studio-app .studio-edit-all{margin-left:10px;max-width:135px}
+.studio-app .studio-overview-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1.75fr) minmax(0,1.4fr) minmax(0,1fr);grid-template-areas:"preferences route plan budget" "preferences experiences plan budget";gap:12px;align-items:start}
+.studio-app .studio-preferences{grid-area:preferences}.studio-app .studio-route{grid-area:route}.studio-app .studio-experiences{grid-area:experiences}.studio-app .studio-plan{grid-area:plan}.studio-app .studio-budget{grid-area:budget}
+.studio-app .studio-card{background:#fbf8f2;border:1px solid #e2d8c9;border-radius:14px;padding:15px;box-shadow:0 5px 18px #68512b0b;align-self:stretch;color:#302b22}
+.studio-app .studio-card h3{font:bold 20px/1.12 Georgia,serif;color:#30281f;letter-spacing:-.025em}
+.studio-app .studio-card p{color:#5c564b;line-height:1.45}
+.studio-app .studio-card small,.studio-app .studio-theme-note{color:#736756;letter-spacing:0;font-size:11px}
+.studio-app .studio-card .secondary,.studio-app .studio-edit-all{border:1px solid #bba37e;background:#f8f2e6;color:#70491e}
+.studio-app .studio-card button:not(.secondary):not(.studio-preference-grid button){background:linear-gradient(145deg,#f4dfb1,#d8ab64);color:#352817;border-color:#c8a168}
+.studio-app .studio-card .studio-wide{width:100%;margin-top:12px}
+.studio-app .studio-preference-grid{grid-template-columns:1fr;gap:6px}
+.studio-app .studio-preference-grid button{display:grid;grid-template-columns:20px minmax(0,1fr) 16px;align-items:center;gap:7px;border:1px solid #e0d6c7;background:#f6f1e8;color:#392d20;padding:9px 7px;min-height:48px;text-align:left}
+.studio-app .studio-preference-grid small{color:#67594a;font-size:10px;margin:0 0 3px}
+.studio-app .studio-preference-grid strong{font-weight:650;font-size:12px}
+.studio-app .editorial-field-icon{color:#9d702e;font-size:18px}
+.studio-app .editorial-check{background:#567b59;color:white;border-radius:50%;text-align:center;font-size:11px}
+.studio-app .editorial-unset{color:#997c55;text-align:center}
+.studio-app .studio-route-stops{display:flex;gap:6px;margin:4px 0 12px}
+.studio-app .studio-route-stops>div{flex:1 1 72px;min-width:0;background:none;border:0;padding:4px 1px;text-align:center}
+.studio-app .editorial-route-icon{display:grid;place-items:center;background:radial-gradient(circle at 30% 10%,#9fbba1,#32594b);color:white;font:23px Georgia,serif;width:54px;height:54px;margin:0 auto 7px;border-radius:50%;border:2px solid #d4b17a}
+.studio-app .studio-route-stops strong,.studio-app .studio-day-list strong{color:#392e22;font-size:12px;overflow-wrap:anywhere}
+.studio-app .studio-route-stops small{color:#746a5a}
+.studio-app .studio-experience-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.studio-app .studio-experience{background:#fffdf8;border:1px solid #e0d6c7;border-radius:9px;padding:4px;min-height:0;color:#342b21;display:flex;gap:4px;justify-content:start}
+.studio-app .editorial-experience-photo{height:72px;background-size:cover;background-position:center;border-radius:6px;position:relative}
+.studio-app .editorial-experience-photo span{position:absolute;right:5px;top:5px;color:white;text-shadow:0 1px 5px #000;font-size:16px}
+.studio-app .studio-experience>strong{font: bold 13px Georgia,serif;color:#3e3326;text-shadow:none;overflow-wrap:anywhere}
+.studio-app .studio-experience>small{font-size:10px;color:#736656}
+.studio-app .studio-day-list{display:grid;grid-template-columns:1fr;gap:6px;max-height:340px;overflow:auto}
+.studio-app .studio-day-list>div{display:flex;align-items:center;gap:8px;border:1px solid #e1d7c8;background:#f7f1e8;padding:9px 7px}
+.studio-app .studio-day-list span{flex:none;background:#ead9bd;border-radius:5px;color:#6e4e25;margin:0;padding:5px;font-size:9px}
+.studio-app .studio-budget-amount{font: bold clamp(23px,2.6vw,38px)/1.1 Georgia,serif;color:#79501b;margin:12px 0 4px}
+.studio-app .editorial-total{border-top:1px solid #ded4c3;padding-top:12px}
+.studio-app .editorial-total strong{font:bold 23px Georgia,serif;color:#62451e}
+.studio-app .studio-budget-notice{background:#f3e8d3;border-color:#e0cca6;color:#715525;padding:9px;font-size:11px}
+.studio-app .editorial-inclusions p{font-size:11px;margin:5px 0}
+.studio-app.cinema-app .workspace>.conversation,.studio-app.cinema-app:not(.trip-workspace-open) .workspace>.conversation,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open>.conversation{
+ grid-area:auto;grid-column:3;grid-row:1;z-index:2;position:relative;top:auto;align-self:stretch;width:auto;max-width:none;height:420px;min-height:0;max-height:none;margin:15px 15px 15px 0;padding:13px;gap:7px;background:linear-gradient(145deg,#294640f2,#152e2cf7);border-color:#c0b89d88;border-radius:16px;color:#fff8e9;box-shadow:0 14px 35px #14281f38
+}
+.studio-app .studio-assistant-head{border-color:#ffffff25}
+.studio-app .studio-assistant-head strong{font: bold 24px Georgia,serif}
+.studio-app .studio-assistant-head small{color:#d8dfd6}
+.studio-app .studio-assistant-status{color:#f2e5c9;border-color:#c9b17b}
+.studio-app .studio-orb{background:radial-gradient(circle at 30% 25%,#fff5cd,#776642 30%,#192b28 56%,#c49958 87%,#fff3ce)}
+.studio-app.cinema-app .conversation .access{border-color:#91a79b55}
+.studio-app.cinema-app .conversation .access label{color:#d7e4db}
+.studio-app.cinema-app .conversation .access input,.studio-app.cinema-app .conversation form textarea,.studio-app.cinema-app:not(.trip-workspace-open) .conversation>form textarea{background:#172f2d;color:#fff9eb;border-color:#71857c}
+.studio-app.cinema-app .conversation .chat,.studio-app.cinema-app:not(.trip-workspace-open) .conversation .chat{scrollbar-color:#91a99d transparent}
+.studio-app.cinema-app .conversation article{background:#35514c;border-color:#71867b88;border-left-color:#dab579;color:#fffaf0}
+.studio-app.cinema-app .conversation article.user{background:#426058}
+.studio-app.cinema-app .conversation small,.studio-app.cinema-app .conversation label,.studio-app.cinema-app .conversation .note{color:#d7e5dc}
+.studio-app.cinema-app .conversation .secondary,.studio-app.cinema-app .conversation .chips button,.studio-app.cinema-app .conversation .planning-paths button[aria-pressed=false]{background:#28443f;color:#f8edda;border-color:#9eaa95}
+.studio-app.cinema-app .conversation .chips .selected,.studio-app.cinema-app .conversation .planning-paths button[aria-pressed=true]{background:#e7c383;color:#23322a;border-color:#e7c383}
+.studio-app.cinema-app .conversation .journey-transcript{background:#1e3935;border-color:#74908280;color:#f3e8d7}
+.studio-app.cinema-app .conversation form textarea{min-height:54px}
+.studio-app.cinema-app .conversation .intro p{color:#e2e5d9}
+.studio-app.cinema-app.trip-workspace-open .cinema-drawer.trip-workspace{grid-area:drawer;scroll-margin-top:16px;max-height:none;min-height:0;background:#163431;color:#f9f1e1;border-color:#9fafa0;border-radius:16px}
+.studio-app.cinema-app .trip-workspace .tabs{background:#244741}
+.studio-app .trip-workspace .profileedit{background:#203e39;border-color:#667c6e}
+.studio-app .trip-workspace .citycard{background:#203e39}
+.studio-app .trip-workspace :is(h2,h3){color:#fff5e4}
+.studio-app .trip-workspace .note{color:#d1dfd4}
+.studio-app .trip-workspace .mio-brochure-hero h2{color:#fff}
+.studio-app :is(button,a,input,textarea,select):focus-visible{outline:2px solid #9d682d;outline-offset:3px}
+.studio-app .conversation :is(button,a,input,textarea,select):focus-visible,.studio-app .trip-workspace :is(button,a,input,textarea,select):focus-visible{outline-color:#f3d395}
+@media(max-width:1400px){
+ .studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{grid-template-columns:156px minmax(0,1fr) minmax(300px,36%)}
+ .studio-app .studio-overview-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.2fr);grid-template-areas:"preferences route plan" "preferences experiences budget"}
+ .studio-app .studio-metrics{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
+ .studio-app .studio-metrics>div:nth-child(3){border:0}
+}
+@media(max-width:1050px){
+ .studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{grid-template-columns:minmax(0,1fr) minmax(280px,42%);grid-template-areas:"nav nav" "hero hero" "overview overview" "drawer drawer"}
+ .studio-app .studio-nav{min-height:0;position:relative;top:auto;padding:8px;display:flex;flex-wrap:wrap;flex-direction:row}
+ .studio-app .studio-editorial-brand,.studio-app .studio-nav-caption,.studio-app .studio-nav-end{display:none}
+ .studio-app .studio-nav button{flex:1 1 auto;width:auto}
+ .studio-app.cinema-app .workspace>.conversation,.studio-app.cinema-app:not(.trip-workspace-open) .workspace>.conversation,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open>.conversation{grid-column:2;grid-row:2}
+ .studio-app .studio-hero{padding-right:calc(42% + 30px);padding-left:24px}
+ .studio-app .editorial-header-progress{display:none}
+}
+@media(max-width:720px){
+ .studio-app.cinema-app,.studio-app.cinema-app.trip-workspace-open{padding:10px}
+ .studio-app.cinema-app .workspace,.studio-app.cinema-app:not(.trip-workspace-open) .workspace,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "hero" "assistant" "overview" "drawer";gap:10px}
+ .studio-app .studio-hero{min-height:260px;padding:24px 18px 16px}
+ .studio-app .studio-hero h2{font-size:clamp(36px,9vw,55px)}
+ .studio-app .studio-hero-benefits{gap:6px 12px;font-size:11px}
+ .studio-app .studio-hero p{font-size:16px}
+ .studio-app.cinema-app .workspace>.conversation,.studio-app.cinema-app:not(.trip-workspace-open) .workspace>.conversation,.studio-app.cinema-app.trip-workspace-open .workspace.panel-open>.conversation{grid-area:assistant;height:auto;min-height:0;max-height:none;margin:0;padding:12px}
+ .studio-app.cinema-app .conversation .chat,.studio-app.cinema-app:not(.trip-workspace-open) .conversation .chat{min-height:130px;max-height:55dvh;flex:0 1 auto}
+ .studio-app .studio-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio-app .studio-metrics>div{border:0;padding:7px}
+ .studio-app .studio-edit-all{margin:0;max-width:none}
+ .studio-app .studio-overview-grid{grid-template-columns:1fr;grid-template-areas:"preferences" "route" "experiences" "plan" "budget"}
+ .studio-app .studio-card{padding:13px}
+ .studio-app .studio-experience-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .studio-app .studio-nav button{font-size:11px;min-height:44px;padding:6px}
+}
+@media(max-width:370px){.studio-app .studio-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-app .studio-hero h2{font-size:35px}}
+@media(prefers-reduced-motion:reduce){.studio-app .studio-orb,.studio-app .studio-hero-art{animation:none!important}}
+
+.mio-callback-card{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(145px,auto);gap:16px;align-items:center;background:#f7f0e3;color:#273d36;border:1px solid #c9ad79;border-radius:16px;margin:16px 0;padding:20px;box-shadow:0 8px 24px #141d1b14}
+.mio-callback-symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#f1d69c;background:#25443e;font-size:26px}
+.mio-callback-copy small{color:#805b2e;letter-spacing:.12em;font-size:10px;font-weight:700}
+.studio-app .trip-workspace .mio-callback-copy h3,.mio-callback-copy h3{color:#273d36;font-family:Georgia,serif;font-size:23px;margin:5px 0}
+.mio-callback-copy p{font-size:14px;line-height:1.5;margin:5px 0;color:#344c42}
+.mio-callback-copy p.mio-callback-note{color:#615b4f;font-size:12px}
+.mio-callback-action{display:grid;gap:6px}
+.mio-callback-action button{min-height:44px;background:#25443e;color:#fff8e9;border:1px solid #25443e;border-radius:9px;padding:10px 14px;font-weight:700}
+.mio-callback-action span{font-size:12px;color:#354c40}
+@media(max-width:720px){.mio-callback-card{grid-template-columns:auto minmax(0,1fr);padding:14px;gap:10px}.mio-callback-action{grid-column:1/-1}.mio-callback-copy h3{font-size:20px}}
+
+/* Phase 8.14e · feedback and trip refinement */
+.mio-feedback-card{background:#faf5eb;color:#263e37;border:1px solid #c9ad79;border-radius:16px;margin:18px 0;padding:22px;min-width:0}
+.mio-feedback-heading small{font-size:10px;letter-spacing:.15em;color:#805b2e;font-weight:700}
+.studio-app .trip-workspace .mio-feedback-card h3,.mio-feedback-card h3{color:#263e37;font:600 27px/1.2 Georgia,serif;margin:8px 0}
+.mio-feedback-card p{color:#344c42;font-size:14px;line-height:1.5}
+.mio-feedback-card p.mio-feedback-note{font-size:12px;color:#635b4c}
+.mio-feedback-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.mio-feedback-actions button{background:#fffaf0;color:#27443e;border:1px solid #bba77e;min-height:44px;border-radius:9px;font-weight:600;white-space:normal}
+.mio-feedback-divider{height:1px;background:#dbccb4;margin:18px 0}
+.mio-feedback-card fieldset{border:0;padding:0;margin:0;min-width:0}
+.mio-feedback-card legend{font-size:18px;font-weight:700;color:#263e37;margin-bottom:10px}
+.mio-rating-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.mio-rating-options label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;padding:8px 2px;border:1px solid #ccbda4;border-radius:9px;background:#fffaf2;color:#3d4d42;cursor:pointer;min-height:70px;text-align:center}
+.mio-rating-options label input{position:absolute;opacity:0;width:1px;height:1px}
+.mio-rating-options label:focus-within{outline:2px solid #986529;outline-offset:2px}
+.mio-rating-options label span{font-size:20px;color:#98703e}
+.mio-rating-options label small{font-size:10px;color:#4d554a}
+.mio-rating-options label.mio-rating-selected{background:#25443e;border-color:#25443e;color:#fff6e6}
+.mio-rating-options label.mio-rating-selected small,.mio-rating-options label.mio-rating-selected span{color:#f7dca6}
+.mio-feedback-fields{display:grid;gap:12px;margin:16px 0}
+.mio-feedback-fields label{display:grid;gap:6px;color:#344c42;font-size:13px;font-weight:600;min-width:0}
+.mio-feedback-fields :is(select,textarea){color:#293e35;background:#fffdf8;border:1px solid #c6b99f;border-radius:8px;padding:10px;width:100%;font:inherit;font-size:16px;min-width:0}
+.mio-feedback-fields textarea{resize:vertical}
+.mio-feedback-submit{background:#25443e;color:#fff5df;border:1px solid #25443e;min-height:44px;border-radius:9px;padding:10px 17px}
+.mio-feedback-submit:disabled{opacity:.6;cursor:not-allowed}
+.mio-feedback-thanks{padding:12px;background:#e4eddf;border:1px solid #a9ba9a;color:#25443e;border-radius:9px}
+@media(max-width:600px){.mio-feedback-card{padding:14px}.mio-feedback-actions{grid-template-columns:1fr}.mio-rating-options{gap:4px}.mio-rating-options label small{font-size:9px;overflow-wrap:anywhere}.mio-feedback-submit{width:100%}}

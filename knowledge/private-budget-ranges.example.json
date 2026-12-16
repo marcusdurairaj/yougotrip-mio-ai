@@ -1,0 +1,40 @@
+[
+  {
+    "approved": false,
+    "currency": "INR",
+    "basis": "party_total",
+    "all_costs_covered": false,
+    "source": "REPLACE WITH CUSTOMER-SAFE QUOTE REFERENCE (no private details)",
+    "reviewed_on": "",
+    "valid_through": "",
+    "scope": {
+      "destination": "switzerland",
+      "departure_city": "chennai (maa)",
+      "start": "2027-04-05",
+      "end": "2027-04-11",
+      "adults": 2,
+      "children": 1,
+      "child_ages": [12],
+      "stay": "comfort",
+      "diet": "vegetarian",
+      "pace": "relaxed",
+      "occasion": "family holiday",
+      "interests": ["nature"],
+      "inclusions": [],
+      "route_notes": "",
+      "route": [{"city": "lucerne", "nights": 6}],
+      "include": ["lake lucerne"],
+      "avoid": []
+    },
+    "components": [
+      {"label": "Airfare", "low": null, "high": null},
+      {"label": "Accommodation", "low": null, "high": null},
+      {"label": "Ground transport", "low": null, "high": null},
+      {"label": "Meals", "low": null, "high": null},
+      {"label": "Sightseeing", "low": null, "high": null},
+      {"label": "Visa and insurance", "low": null, "high": null},
+      {"label": "Taxes and service charges", "low": null, "high": null},
+      {"label": "Other expenses", "low": null, "high": null}
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {publishSelected} from '../public/training/bulk.mjs';
+const item=(index,version)=>({index,record:{source_key:`record-${index}`,title:`Record ${index}`},expected_updated_at:version});
+const ok=record=>({record:{...record,approved:true,updated_at:'new-version'}});
+test('bulk sends only selected records with explicit confirmation and existing version',async()=>{const calls=[];const r=await publishSelected([item(1,'old'),item(4)],async(action,payload)=>{calls.push([action,payload]);return ok(payload.record)});assert.deepEqual(calls.map(c=>c[1].record.source_key),['record-1','record-4']);assert.ok(calls.every(c=>c[0]==='publish'&&c[1].confirm===true));assert.equal(calls[0][1].expected_updated_at,'old');assert.ok(r.every(x=>x.ok));});
+test('bulk continues after failure and reports each result',async()=>{const progress=[];const r=await publishSelected([item(0),item(1),item(2)],async(_,p)=>{if(p.record.source_key==='record-1')throw Error('Version conflict');return ok(p.record)},(r,d,t)=>progress.push([r.index,d,t]));assert.deepEqual(r.map(x=>x.ok),[true,false,true]);assert.equal(r[1].error,'Version conflict');assert.deepEqual(progress,[[0,1,3],[1,2,3],[2,3,3]]);});
+test('bulk rejects unconfirmed and mismatched responses',async()=>{const r=await publishSelected([item(0),item(1)],async(_,p)=>p.record.source_key==='record-0'?{}:ok({source_key:'wrong'}));assert.ok(r.every(x=>!x.ok));});
+test('empty selection does not call endpoint',async()=>{assert.deepEqual(await publishSelected([],()=>{throw Error('unexpected request')}),[]);});
+test('bulk serializes publication requests',async()=>{let active=0;const r=await publishSelected(Array.from({length:22},(_,i)=>item(i)),async(_,p)=>{assert.equal(++active,1);await Promise.resolve();active--;return ok(p.record)});assert.equal(r.length,22);assert.ok(r.every(x=>x.ok));});

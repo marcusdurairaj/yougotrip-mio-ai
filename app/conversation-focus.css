@@ -1,0 +1,117 @@
+/* Conversation-first layout. Scoped to the main journey; the trip workspace/PDF stay untouched. */
+.cinema-app:not(.trip-workspace-open) .workspace > .conversation {
+  min-width: 0;
+  gap: 0;
+}
+.cinema-app:not(.trip-workspace-open) .conversation .chat {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+  padding: 12px 6px 12px 2px;
+}
+.cinema-app:not(.trip-workspace-open) .conversation > .access,
+.cinema-app:not(.trip-workspace-open) .conversation > .planning-paths,
+.cinema-app:not(.trip-workspace-open) .conversation > form {
+  flex: 0 0 auto;
+}
+.cinema-app:not(.trip-workspace-open) .conversation > form textarea {
+  min-height: 68px;
+  max-height: 116px;
+}
+.cinema-app:not(.trip-workspace-open) .conversation .intro .destinations {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cinema-app:not(.trip-workspace-open) .conversation article h2,
+.cinema-app:not(.trip-workspace-open) .conversation .intro h2 {
+  font-size: clamp(25px, 2.25vw, 36px);
+  line-height: 1.2;
+}
+.cinema-app:not(.trip-workspace-open) .conversation .journey-transcript {
+  margin: 4px 0;
+  padding: 8px 10px;
+}
+.cinema-app:not(.trip-workspace-open) .conversation .planning-paths {
+  margin: 8px 0;
+}
+@media (min-width: 851px) {
+  .cinema-app:not(.trip-workspace-open) {
+    padding: clamp(12px, 2.3vh, 24px) clamp(18px, 2.3vw, 40px) 16px;
+  }
+  .cinema-app:not(.trip-workspace-open) .workspace {
+    align-items: stretch;
+    padding-top: 12px;
+    padding-bottom: 66px;
+  }
+  .cinema-app:not(.trip-workspace-open) .workspace > .conversation {
+    width: 66%;
+    height: 100%;
+    max-height: 100%;
+    padding: clamp(16px, 1.5vw, 26px);
+  }
+  .cinema-app:not(.trip-workspace-open) .cinema-story {
+    left: clamp(18px, 3vw, 52px);
+    width: 27%;
+    top: 30%;
+  }
+  .cinema-app:not(.trip-workspace-open) .cinema-story h2 {
+    font-size: clamp(30px, 3.3vw, 60px);
+  }
+  .cinema-app:not(.trip-workspace-open) .cinema-tools {
+    left: clamp(18px, 3vw, 52px);
+    bottom: 86px;
+  }
+  .cinema-app:not(.trip-workspace-open) .cinema-progress {
+    bottom: 15px;
+  }
+  .cinema-app:not(.trip-workspace-open) .conversation .access label {
+    max-width: 220px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .cinema-app:not(.trip-workspace-open) .workspace > .conversation { width: 72%; }
+  .cinema-app:not(.trip-workspace-open) .cinema-story { width: 22%; }
+  .cinema-app:not(.trip-workspace-open) .cinema-story h2 { font-size: clamp(26px, 3vw, 36px); }
+  .cinema-app:not(.trip-workspace-open) .conversation .intro .destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 851px) and (max-height: 650px) {
+  .cinema-app:not(.trip-workspace-open) .workspace > .conversation { padding: 12px; }
+  .cinema-app:not(.trip-workspace-open) .conversation .access { padding-bottom: 6px; }
+  .cinema-app:not(.trip-workspace-open) .conversation > form textarea { min-height: 54px; max-height: 82px; }
+  .cinema-app:not(.trip-workspace-open) .conversation .planning-paths button { padding: 8px; }
+  /* Very short windows use document scrolling rather than squeezing the chat to zero height. */
+  .cinema-app:not(.trip-workspace-open) { min-height: 580px; }
+}
+@media (max-width: 850px) {
+  .cinema-app:not(.trip-workspace-open) .workspace { padding-bottom: 100px; }
+  .cinema-app:not(.trip-workspace-open) .workspace > .conversation {
+    width: 100%;
+    max-width: none;
+    height: max(480px, calc(100dvh - 170px));
+    max-height: none;
+    overflow: hidden;
+    padding: 14px;
+  }
+  .cinema-app:not(.trip-workspace-open) .conversation .chat { max-height: none; }
+  .cinema-app:not(.trip-workspace-open) .conversation .intro .destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cinema-app:not(.trip-workspace-open) .conversation > form { flex-direction: row; }
+  .cinema-app:not(.trip-workspace-open) .conversation > form button { width: auto; flex-shrink: 0; }
+  .cinema-app:not(.trip-workspace-open) .conversation > form textarea { min-height: 62px; max-height: 96px; }
+  .cinema-app:not(.trip-workspace-open) .conversation .access small { font-size: 11px; }
+  .cinema-app:not(.trip-workspace-open) .cinema-tools { bottom: 72px; }
+}
+/* A wide screen can keep the development credential in one compact row. */
+@media (min-width: 1101px) {
+  .cinema-app:not(.trip-workspace-open) .conversation .access label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: none;
+  }
+  .cinema-app:not(.trip-workspace-open) .conversation .access input {
+    width: clamp(150px, 16vw, 220px);
+    padding: 8px 10px;
+  }
+}

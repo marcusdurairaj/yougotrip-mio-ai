@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.netlify/
+.env*
+!.env.example
+*.log
+*.zip
+whatchimp-error.txt
+*.tsbuildinfo

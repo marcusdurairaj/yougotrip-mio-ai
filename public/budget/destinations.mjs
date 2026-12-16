@@ -1,0 +1,12 @@
+import {optimisationKey,inr,budgetBasis} from './assessment.mjs';
+/** Conservative spelling equivalences, not a geography inference engine. */
+export function destinationIdentity(value){const s=String(value??'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ').replace(/\s*(?:&|\band\b|\+)\s*/g,' & ');const aliases={'korea':'south korea','republic of korea':'south korea','japan & south korea':'japan & korea','south korea & japan':'japan & korea','korea & japan':'japan & korea','singapore & malaysia':'malaysia & singapore','bali, indonesia':'bali'};return Object.hasOwn(aliases,s)?aliases[s]:s;}
+/** @param {any} p @param {any} option @returns {any} */
+export function applyDestinationOption(p,option){
+ if(p.trip_type!=='Private / FIT'||p.suggested_fields?.includes('trip_type')||option?.kind!=='destination'||option.baseKey!==optimisationKey(p)||!budgetBasis(p).total||!['reference_fit','unpriced'].includes(option.status)||typeof option.destination!=='string'||!option.destination.trim()||option.destination.length>100||/[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(option.destination)||!destinationIdentity(option.destination)||destinationIdentity(option.destination)===destinationIdentity(p.destination))return null;
+ if(option.status==='reference_fit'&&(!Number.isSafeInteger(option.low)||!Number.isSafeInteger(option.high)||option.low<=0||option.high<option.low||option.high>budgetBasis(p).total))return null;
+ // Preserve all general preferences, including explicit hotel tier. Destination-specific notes must be reviewed again.
+ return {...p,destination:option.destination.trim(),route_notes:''};
+}
+/** @param {any} option */
+export function destinationOptionText(option){return `${option.displayName||option.destination}\nShared themes (${option.similarityBasis}): ${option.shared.join(', ')}.\n${option.status==='reference_fit'?`Preliminary approved reference: ${inr(option.low)} – ${inr(option.high)} for the party. Reference accommodation: ${option.referenceStay}. ${option.referenceCities?`Overnight locations: ${option.referenceCities}. `:''}Source: ${option.source}; valid through ${option.validThrough}.`:'Experience inspiration only. Affordability is not verified; this is not a cheaper-trip claim.'}\nCurrent dates, travellers, departure, budget and general preferences will be retained. Your previous city route, route notes, attraction wishlist and draft itinerary will be cleared. Review destination-specific requirements again. No seasonal, visa, flight or availability guarantee.`;}

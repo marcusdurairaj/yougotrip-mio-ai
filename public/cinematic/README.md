@@ -1,0 +1,3 @@
+# Mio cinematic interface — Phase 7.0 integration
+
+The WebGL2 renderer, seven scene files, sound engine and visual catalogue derive from the supplied Claude prototype. The itinerary is no longer generated from dummy data: the interface calls the existing same-origin `/api/chat` endpoint with the Phase 6.3 travel profile. The scene visuals remain artistic, procedural representations rather than photoreal footage; combined and unsupported destinations reuse illustrative scenes. Run the parent Next.js application; do not open index.html directly. Use `/cinematic/index.html`. The root `/` remains the original Phase 6.3 planner. See the parent `INTEGRATION-README.md`.

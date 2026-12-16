@@ -1,0 +1,7 @@
+# Phase 8.11.3d — contact ambiguity handling
+Prerequisite: installed 8.11.3c and migration 016. No new migration or environment variable.
+Back up and stop Next.js. Extract into the existing project root, replacing the two matching files.
+Run `npm test` (full suite), then `npm run dev`. Keep MIO_BITRIX_AUTO_SYNC=false during testing.
+New intent sync: zero matching contacts creates a contact; one valid unique match is reused; multiple valid matches create a deal with no CONTACT_IDS or CONTACT_ID and with a manual contact-link warning in comments and the existing diagnostics column. Invalid IDs/malformed duplicate responses still block writes. Verified-only sync retains its previous conservative behavior.
+Before recovery, check the currently blocked itinerary's origin ID in Bitrix and check customer/contact deals for any earlier untagged writes. If a deal already exists, do not recover; reconcile or have an administrator investigate. If no corresponding deal exists, use Recover after CRM check after the five-minute cooldown. Do not repeatedly reset or retry ambiguous writes. Confirm the saved deal and contact details, and arrange manual linking. Check CRM robots/WhatsApp automations before testing. Test fresh capture and idempotency before enabling auto sync.
+Tests: 12 focused mock CRM/DB tests passed in an isolated Node environment using stand-ins for the missing imported validation helper. Full project archive could not be read as a complete ZIP; full suite and real Bitrix/Supabase testing remain local requirements. No live writes performed here.

@@ -1,0 +1,9 @@
+Place the seven licensed landscape MP4 files here. The update does not include video footage.
+packing.mp4
+road.mp4
+checkin.mp4
+boarding.mp4
+takeoff.mp4
+flight.mp4
+arrival.mp4
+See PHASE5.1-CINEMA.md in your project root for verified source pages and install instructions.
