@@ -36,7 +36,7 @@ function FlightScene(){
 export default function JourneyProgress({mode,planning,awaitingBudget}:Props){
  const waiting=mode==='plan'&&awaitingBudget;
  const title=waiting?'Your decision is needed':mode==='reset'?'Starting a new trip':mode==='chat'?'Mio is reviewing your message':planning?'Designing your personalised itinerary':'Preparing your trip plan';
- const description=waiting?'Review the budget assessment above and choose whether to continue.':mode==='reset'?'Clearing the current trip so you can start again.':mode==='chat'?'Checking your preferences and preparing the next response.':planning?'Building your day-by-day journey and checking the itinerary.':'Checking your trip brief, route and planning budget. This may take a moment.';
+ const description=waiting?'Choose whether to adjust your preferences or explore your itinerary.':mode==='reset'?'Clearing the current trip so you can start again.':mode==='chat'?'Checking your preferences and preparing the next response.':planning?'Building your day-by-day journey and checking the itinerary.':'Checking your trip brief, route and planning budget. This may take a moment.';
  return <div className="mio-journey-progress" role="status" aria-live="polite" aria-atomic="true">
    {!waiting&&mode==='plan'&&<FlightScene/>}
    <div className="mio-progress-copy"><span className="mio-progress-mark" aria-hidden="true">✦</span><div><strong>{title}</strong><p>{description}</p></div>{!waiting&&<span className="mio-flight-dots" aria-hidden="true"><i/><i/><i/></span>}</div>

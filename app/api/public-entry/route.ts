@@ -1,12 +1,16 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {db} from '../../../lib/service.mjs';
 import {pilotReady,pilotOrigin} from '../../../lib/pilot-access.mjs';
+import {localCustomerEnabled,localCustomerOrigin} from '../../../lib/local-customer-access.mjs';
 import {publicEnabled,publicReady,readPublicSession,admitPublic,PUBLIC_COOKIE,PUBLIC_TTL} from '../../../lib/public-access.mjs';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 const reply=(body:object,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 export async function GET(req:NextRequest){
- if(process.env.NODE_ENV==='development')return reply({mode:'code'});
+ if(process.env.NODE_ENV==='development'){
+  if(localCustomerEnabled())return localCustomerOrigin(req)?reply({mode:'local'}):reply({mode:'closed'},403);
+  return reply({mode:'code'});
+ }
  if(!pilotReady()||(publicEnabled()&&!publicReady()))return reply({mode:'closed'},503);
  if(!publicEnabled())return reply({mode:'code'});
  return reply({mode:'public',siteKey:process.env.MIO_TURNSTILE_SITE_KEY,verified:!!readPublicSession(req)});

@@ -40,7 +40,7 @@ export function openItineraryPdf(data,code){
  win.addEventListener('pagehide',()=>{for(const u of urls)URL.revokeObjectURL(u);},{once:true});
  print.onclick=()=>win.print();
  async function worker(){while(next<slots.length&&!win.closed){const i=next++,slot=slots[i];try{
-  if(!code)throw Error('No access code');
+  if(!code)throw Error('Planning session unavailable');
   const r=await fetch('/api/itinerary-image-cache',{method:'POST',headers:{'Content-Type':'application/json','x-mio-dev-code':code},body:JSON.stringify(descriptors[i]),credentials:'same-origin',signal:AbortSignal.timeout(30000)});
   if(!r.ok)throw Error('Not stored');const blob=await r.blob();if(blob.type!=='image/webp'||blob.size>8*1024*1024)throw Error('Invalid image');if(win.closed)return;
   const url=URL.createObjectURL(blob);urls.push(url);const img=doc.createElement('img');img.alt='Illustrative destination visual';img.src=url;await img.decode();const cap=doc.createElement('figcaption');cap.className='caption';cap.textContent='AI-generated illustration · not actual supplier photography';slot.replaceChildren(img,cap);ready++;

@@ -192,3 +192,322 @@
 .mio-feedback-submit:disabled{opacity:.6;cursor:not-allowed}
 .mio-feedback-thanks{padding:12px;background:#e4eddf;border:1px solid #a9ba9a;color:#25443e;border-radius:9px}
 @media(max-width:600px){.mio-feedback-card{padding:14px}.mio-feedback-actions{grid-template-columns:1fr}.mio-rating-options{gap:4px}.mio-rating-options label small{font-size:9px;overflow-wrap:anywhere}.mio-feedback-submit{width:100%}}
+
+/* Phase 10.4a — readable conversation. Keep the editorial design, all controls,
+   and the existing scroll-to-reply behaviour; let the page grow instead of
+   squeezing the messages whenever the access gate or an alert is visible. */
+@media screen {
+  .studio-app.cinema-app .workspace>.conversation,
+  .studio-app.cinema-app:not(.trip-workspace-open) .workspace>.conversation,
+  .studio-app.cinema-app.trip-workspace-open .workspace.panel-open>.conversation {
+    height:auto;
+    min-height:0;
+    max-height:none;
+    min-width:0;
+    padding:18px;
+    gap:10px;
+  }
+
+  .studio-app.cinema-app .conversation .chat,
+  .studio-app.cinema-app:not(.trip-workspace-open) .conversation .chat {
+    flex:1 0 auto;
+    height:clamp(290px,37dvh,410px);
+    min-height:290px;
+    max-height:clamp(290px,37dvh,410px);
+    padding:8px 8px 8px 2px;
+    overflow:auto;
+    scrollbar-gutter:stable;
+    font-size:16px;
+    line-height:1.65;
+  }
+
+  .studio-app.cinema-app .conversation>.studio-assistant-head,
+  .studio-app.cinema-app .conversation>.access,
+  .studio-app.cinema-app .conversation>.planning-paths,
+  .studio-app.cinema-app .conversation>form,
+  .studio-app.cinema-app .conversation>.warning {
+    flex:0 0 auto;
+    min-width:0;
+  }
+
+  .studio-app.cinema-app .conversation article,
+  .studio-app.cinema-app .conversation article p,
+  .studio-app.cinema-app .conversation .journey-transcript,
+  .studio-app.cinema-app .conversation .journey-latest,
+  .studio-app.cinema-app .conversation .intro p {
+    font-size:16px;
+    line-height:1.65;
+    overflow-wrap:anywhere;
+  }
+
+  .studio-app.cinema-app .conversation article {
+    padding:14px;
+  }
+
+  .studio-app.cinema-app .conversation .question h2,
+  .studio-app.cinema-app .conversation article h2,
+  .studio-app.cinema-app:not(.trip-workspace-open) .conversation article h2,
+  .studio-app.cinema-app .conversation .intro h2,
+  .studio-app.cinema-app:not(.trip-workspace-open) .conversation .intro h2 {
+    font-size:clamp(22px,1.65vw,28px);
+    line-height:1.3;
+    overflow-wrap:anywhere;
+  }
+
+  .studio-app.cinema-app .conversation .chips button,
+  .studio-app.cinema-app .conversation .continue,
+  .studio-app.cinema-app .conversation .planning-paths button {
+    font-size:14px;
+    min-height:44px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+
+  .studio-app.cinema-app .conversation .destination strong {font-size:15px}
+  .studio-app.cinema-app .conversation .destination small {font-size:12px}
+  .studio-app.cinema-app .conversation .access label,
+  .studio-app.cinema-app .conversation .access small {font-size:12px;line-height:1.45}
+
+  .studio-app.cinema-app .conversation form textarea,
+  .studio-app.cinema-app:not(.trip-workspace-open) .conversation>form textarea {
+    flex:1 1 0;
+    width:100%;
+    min-width:0;
+    min-height:78px;
+    max-height:160px;
+    padding:12px;
+    font-size:16px;
+    line-height:1.5;
+    resize:vertical;
+  }
+
+  .studio-app.cinema-app .conversation form button {
+    flex:0 0 auto;
+    min-width:72px;
+    min-height:44px;
+    font-size:14px;
+  }
+
+}
+
+  /* The hero and chat share a grid row on larger screens; stretch the hero
+     to cover the now-taller card and reserve space for the wider chat. */
+@media screen and (min-width:1051px) {
+    .studio-app.cinema-app .workspace,
+    .studio-app.cinema-app:not(.trip-workspace-open) .workspace,
+    .studio-app.cinema-app.trip-workspace-open .workspace.panel-open {
+      grid-template-columns:clamp(156px,12vw,180px) minmax(0,1fr) minmax(320px,42%);
+    }
+    .studio-app .studio-hero {
+      align-self:stretch;
+      padding-right:calc(51% + 22px);
+    }
+  }
+
+@media screen and (min-width:901px) and (max-width:1050px) {
+    .studio-app.cinema-app .workspace,
+    .studio-app.cinema-app:not(.trip-workspace-open) .workspace,
+    .studio-app.cinema-app.trip-workspace-open .workspace.panel-open {
+      grid-template-columns:minmax(0,1fr) minmax(320px,48%);
+    }
+    .studio-app .studio-hero {
+      align-self:stretch;
+      padding-right:calc(48% + 30px);
+    }
+  }
+
+  /* A tablet or zoomed-in window gets a full-width conversation rather than
+     two narrow columns. Short viewports scroll vertically without clipping. */
+@media screen and (max-width:900px) {
+    .studio-app.cinema-app .workspace,
+    .studio-app.cinema-app:not(.trip-workspace-open) .workspace,
+    .studio-app.cinema-app.trip-workspace-open .workspace.panel-open {
+      grid-template-columns:minmax(0,1fr);
+      grid-template-areas:"nav" "hero" "assistant" "overview" "drawer";
+    }
+    .studio-app .studio-hero {
+      min-height:260px;
+      padding:24px 18px 16px;
+    }
+    .studio-app .studio-hero h2 {font-size:clamp(36px,6vw,56px)}
+    .studio-app.cinema-app .workspace>.conversation,
+    .studio-app.cinema-app:not(.trip-workspace-open) .workspace>.conversation,
+    .studio-app.cinema-app.trip-workspace-open .workspace.panel-open>.conversation {
+      grid-area:assistant;
+      width:100%;
+      margin:0;
+      padding:14px;
+    }
+    .studio-app.cinema-app .conversation .chat,
+    .studio-app.cinema-app:not(.trip-workspace-open) .conversation .chat {
+      height:clamp(270px,42dvh,410px);
+      min-height:270px;
+      max-height:clamp(270px,42dvh,410px);
+    }
+  }
+
+@media screen and (max-width:420px) {
+    .studio-app.cinema-app .conversation>form,
+    .studio-app.cinema-app:not(.trip-workspace-open) .conversation>form {
+      flex-direction:column;
+    }
+    .studio-app.cinema-app .conversation>form textarea,
+    .studio-app.cinema-app:not(.trip-workspace-open) .conversation>form textarea {
+      flex:0 0 auto;
+      min-height:78px;
+    }
+    .studio-app.cinema-app .conversation>form button,
+    .studio-app.cinema-app:not(.trip-workspace-open) .conversation>form button {
+      width:100%;
+    }
+  }
+
+/* Phase 10.4d — a background estimate must not re-anchor the active question. */
+.studio-app.cinema-app .conversation .chat,
+.studio-app.cinema-app:not(.trip-workspace-open) .conversation .chat {
+  overflow-anchor:none;
+  scroll-behavior:auto;
+}
+.studio-app .conversation .mio-budget-summary {
+  background:#1e3935;
+  color:#f3e8d7;
+  border:1px solid #74908280;
+  border-radius:12px;
+  padding:10px 12px;
+  margin:10px 0;
+}
+.studio-app .conversation .mio-budget-summary summary {
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+}
+.studio-app .conversation .mio-budget-summary p {
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  margin:10px 0 6px;
+}
+
+/* Phase 10.4e — inclusive, non-animated language welcome next to the composer. */
+.studio-app.cinema-app .conversation>.mio-language-welcome {
+  flex:0 0 auto;
+  min-width:0;
+  margin:0;
+  padding:0 2px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  color:#f8edda;
+}
+.studio-app.cinema-app .conversation .mio-language-help {
+  font-size:13px;
+  line-height:1.5;
+  color:#f1deb6;
+  font-weight:600;
+  margin:0;
+}
+.studio-app.cinema-app .conversation .mio-language-featured {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  column-gap:10px;
+  row-gap:4px;
+  font-size:14px;
+  line-height:1.55;
+  color:#f6f0e5;
+}
+.studio-app.cinema-app .conversation .mio-language-featured>span {
+  display:inline-block;
+  white-space:nowrap;
+}
+.studio-app.cinema-app .conversation .mio-language-featured>span:not(:last-child)::after {
+  content:" ·";
+  margin-inline-start:8px;
+  color:#aab9ae;
+}
+.studio-app.cinema-app .conversation .mio-language-more {
+  min-width:0;
+  margin:0;
+  color:#d7e5dc;
+}
+.studio-app.cinema-app .conversation .mio-language-more summary {
+  width:fit-content;
+  font-size:12px;
+  line-height:1.5;
+  cursor:pointer;
+  padding:1px 0;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  color:#d7e5dc;
+}
+.studio-app.cinema-app .conversation .mio-language-more summary:focus-visible {
+  outline:2px solid #f3d395;
+  outline-offset:3px;
+  border-radius:3px;
+}
+.studio-app.cinema-app .conversation .mio-language-more ul {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(137px,100%),1fr));
+  gap:7px;
+  padding:8px;
+  margin:5px 0 0;
+  max-height:165px;
+  overflow:auto;
+  overscroll-behavior-y:contain;
+  list-style:none;
+  background:#172f2d;
+  border:1px solid #71857c;
+  border-radius:10px;
+}
+.studio-app.cinema-app .conversation .mio-language-more li {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:2px;
+  color:#fff9eb;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  padding:5px 6px;
+}
+.studio-app.cinema-app .conversation .mio-language-more li>span {
+  color:#b7c8bd;
+  font-size:11px;
+}
+@media(max-width:420px) {
+  .studio-app.cinema-app .conversation .mio-language-featured {
+    font-size:13px;
+    column-gap:6px;
+  }
+  .studio-app.cinema-app .conversation .mio-language-featured>span:not(:last-child)::after {
+    margin-inline-start:5px;
+  }
+}
+
+/* Phase 10.4f: show action-oriented budget advice only for a genuine concern. */
+.studio-app .trip-workspace .mio-customer-budget-note {
+  margin:0 0 12px;
+  padding:14px;
+  border:1px solid #d8b36d;
+  border-radius:12px;
+  color:#fff5df;
+  background:#24433e;
+}
+.studio-app .trip-workspace .mio-customer-budget-note p {
+  margin:0 0 10px;
+  line-height:1.6;
+}
+.studio-app .trip-workspace .mio-customer-budget-note details {
+  margin-top:10px;
+}
+.studio-app .trip-workspace .mio-customer-budget-note summary {
+  cursor:pointer;
+  font-weight:600;
+  color:#f4d79e;
+}
+.studio-app .trip-workspace .mio-customer-budget-note details>div {
+  border-top:1px solid #71857c;
+  margin-top:8px;
+  padding-top:8px;
+}

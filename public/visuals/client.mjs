@@ -36,7 +36,7 @@ export function mountVisual(host,descriptor,code){
   }).catch(e=>{if(!disposed&&host.isConnected){status.textContent=e.message||'Image unavailable.';retry.hidden=false;}}).finally(()=>{running=false;});
  }
  retry.onclick=start;
- if(!code){status.textContent='Enter your development access code to enable visuals.';}
+ if(!code){status.textContent='Complete the planner entry check to enable visuals.';}
  else if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start();}},{rootMargin:'160px'});observer.observe(host);}else start();
  return ()=>{disposed=true;observer?.disconnect();retry.onclick=null;if(objectUrl){closeGallery();URL.revokeObjectURL(objectUrl);}};
 }
